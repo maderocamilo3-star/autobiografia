@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camilo Madero</title>
+
+  <!-- Favicon: simple leaf SVG inline as data URI -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232d6a4f'/%3E%3Cpath d='M16 6 C10 12 8 20 16 26 C24 20 22 12 16 6Z' fill='%2395d5b2'/%3E%3Cline x1='16' y1='26' x2='16' y2='14' stroke='%232d6a4f' stroke-width='1.5'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Playfair Display + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       CSS CUSTOM PROPERTIES & RESET
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest:    #1b4332;
+      --emerald:   #2d6a4f;
+      --sage:      #52b788;
+      --mint:      #95d5b2;
+      --cream:     #f8f5ee;
+      --warm:      #fdf0d5;
+      --gold:      #c9a84c;
+      --gold-lt:   #e8c96a;
+      --text-dk:   #1a1a1a;
+      --text-md:   #3d3d3d;
+      --text-lt:   #666;
+      --shadow-sm: 0 4px 16px rgba(0,0,0,.08);
+      --shadow-md: 0 12px 40px rgba(0,0,0,.14);
+      --shadow-lg: 0 24px 64px rgba(0,0,0,.18);
+      --radius:    16px;
+      --radius-sm: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dk);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    /* =============================================
+       NAVIGATION
+    ============================================= */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(27, 67, 50, .95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(149, 213, 178, .2);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--mint);
+      text-decoration: none;
+      letter-spacing: .03em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,.75);
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: all .25s;
+      letter-spacing: .02em;
+    }
+
+    .nav-links a:hover {
+      background: rgba(149, 213, 178, .2);
+      color: var(--mint);
+    }
+
+    /* Hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--mint);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+
+    /* =============================================
+       HERO SECTION
+    ============================================= */
+    #hero {
+      min-height: 100vh;
+      background:
+        url("portada.0.jpeg")
+      display: flex;
+      align-items: center;
+      padding: 100px 32px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative circles */
+    #hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(149,213,178,.1);
+      top: -100px; right: -150px;
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,.12);
+      bottom: -80px; left: -80px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-text { position: relative; z-index: 1; }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(149,213,178,.15);
+      border: 1px solid rgba(149,213,178,.3);
+      color: var(--mint);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.8rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--mint), var(--gold-lt));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,.55);
+      margin-bottom: 8px;
+      font-weight: 300;
+      letter-spacing: .03em;
+    }
+
+    .hero-intro {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.7);
+      margin-top: 20px;
+      max-width: 480px;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      margin-top: 36px;
+      background: linear-gradient(135deg, var(--sage), var(--emerald));
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 36px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: .95rem;
+      letter-spacing: .04em;
+      box-shadow: 0 8px 32px rgba(82,183,136,.4);
+      transition: all .3s;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(82,183,136,.55);
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-avatar {
+      width: 320px;
+      height: 400px;
+      border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
+      background: linear-gradient(135deg, rgba(82,183,136,.25), rgba(201,168,76,.2));
+      border: 2px solid rgba(149,213,178,.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: rgba(255,255,255,.5);
+      font-size: .85rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-avatar::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(27,67,50,.7) 100%);
+    }
+
+    .avatar-icon {
+      font-size: 4rem;
+      line-height: 1;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: -12px; right: -12px;
+      background: var(--gold);
+      color: var(--forest);
+      font-weight: 700;
+      font-size: .8rem;
+      padding: 10px 18px;
+      border-radius: 20px;
+      letter-spacing: .05em;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* =============================================
+       SECTION COMMONS
+    ============================================= */
+    section {
+      padding: 100px 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--emerald);
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--sage), var(--gold));
+      border-radius: 2px;
+      margin-bottom: 48px;
+    }
+
+    /* Full-width band backgrounds */
+    .band {
+      background: var(--warm);
+      width: 100vw;
+      margin-left: calc(-50vw + 50%);
+      padding-left: calc(50vw - 600px + 32px);
+      padding-right: calc(50vw - 600px + 32px);
+    }
+
+    /* =============================================
+       2. CHILDHOOD
+    ============================================= */
+    #childhood .childhood-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .childhood-text p {
+      color: var(--text-md);
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+    }
+
+    .childhood-memories {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .memory-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--mint);
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .memory-icon { font-size: 2rem; margin-bottom: 12px; }
+
+    .memory-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--forest);
+      margin-bottom: 8px;
+    }
+
+    .memory-card p { font-size: .88rem; color: var(--text-lt); line-height: 1.6; }
+
+    /* =============================================
+       3. FAMILY & FRIENDS
+    ============================================= */
+    #family {
+      padding: 100px 32px;
+    }
+
+    .people-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .person-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .person-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--sage), var(--gold));
+    }
+
+    .person-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .person-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--mint), var(--sage));
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+    }
+
+    .person-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--forest);
+      margin-bottom: 10px;
+    }
+
+    .person-card p { font-size: .9rem; color: var(--text-lt); line-height: 1.65; }
+
+    /* =============================================
+       4. RELATIONSHIP — TIMELINE
+    ============================================= */
+    #relationship {
+      padding: 100px 32px;
+    }
+
+    .relationship-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      margin-bottom: 64px;
+    }
+
+    .relationship-intro p {
+      color: var(--text-md);
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+
+    .love-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .stat-box {
+      background: linear-gradient(135deg, var(--forest), var(--emerald));
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--mint);
+    }
+
+    .stat-label { font-size: .82rem; color: rgba(255,255,255,.65); margin-top: 6px; letter-spacing: .04em; }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 40px; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 14px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--sage), var(--gold));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -33px;
+      top: 6px;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--sage);
+      border: 3px solid var(--cream);
+      box-shadow: 0 0 0 2px var(--sage);
+    }
+
+    .timeline-date {
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .timeline-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--forest);
+      margin-bottom: 8px;
+    }
+
+    .timeline-card p { font-size: .92rem; color: var(--text-md); }
+
+    /* =============================================
+       5. SCHOOL & HOBBIES
+    ============================================= */
+    #school { padding: 100px 32px; }
+
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      margin-top: 12px;
+    }
+
+    .hobby-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 32px 16px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      cursor: default;
+      transition: all .35s cubic-bezier(.34,1.56,.64,1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hobby-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--emerald), var(--forest));
+      opacity: 0;
+      transition: opacity .35s;
+      border-radius: var(--radius);
+    }
+
+    .hobby-card:hover {
+      transform: translateY(-10px) scale(1.04);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hobby-card:hover::after { opacity: 1; }
+
+    .hobby-icon, .hobby-card h4 {
+      position: relative;
+      z-index: 1;
+      transition: color .35s;
+    }
+
+    .hobby-icon { font-size: 2.4rem; margin-bottom: 14px; display: block; }
+
+    .hobby-card h4 {
+      font-size: .92rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .hobby-card:hover h4 { color: var(--mint); }
+
+    .school-text { max-width: 680px; }
+    .school-text p { font-size: 1.05rem; color: var(--text-md); margin-bottom: 16px; }
+
+    /* =============================================
+       6. FUTURE GOALS
+    ============================================= */
+    #goals { padding: 100px 32px; }
+
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .goal-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .goal-card:first-child { grid-column: span 3; display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; }
+
+    .goal-card::before {
+      content: '';
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(82,183,136,.08), transparent 70%);
+      top: -60px; right: -60px;
+    }
+
+    .goal-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .goal-icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--mint), var(--sage));
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(82,183,136,.3);
+    }
+
+    .goal-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--forest);
+      margin-bottom: 12px;
+    }
+
+    .goal-card p { font-size: .92rem; color: var(--text-md); line-height: 1.7; }
+
+    /* =============================================
+       7. GALLERY
+    ============================================= */
+    #gallery {
+      padding: 100px 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+
+    /* Each gallery item has a unique gentle gradient */
+    .gallery-item:nth-child(1)  { background: linear-gradient(135deg, #b2dfdb, #80cbc4); }
+    .gallery-item:nth-child(2)  { background: linear-gradient(135deg, #ffccbc, #ffab91); }
+    .gallery-item:nth-child(3)  { background: linear-gradient(135deg, #ffe082, #ffd54f); }
+    .gallery-item:nth-child(4)  { background: linear-gradient(135deg, #c5e1a5, #aed581); }
+    .gallery-item:nth-child(5)  { background: linear-gradient(135deg, #b3e5fc, #81d4fa); }
+    .gallery-item:nth-child(6)  { background: linear-gradient(135deg, #ce93d8, #ba68c8); }
+    .gallery-item:nth-child(7)  { background: linear-gradient(135deg, #f48fb1, #f06292); }
+    .gallery-item:nth-child(8)  { background: linear-gradient(135deg, #a5d6a7, #81c784); }
+    .gallery-item:nth-child(9)  { background: linear-gradient(135deg, #80deea, #4dd0e1); }
+
+    .gallery-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: rgba(255,255,255,.8);
+      font-size: .85rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .gallery-placeholder .ph-icon { font-size: 2.8rem; opacity: .85; }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.65) 100%);
+      opacity: 0;
+      transition: opacity .4s;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-caption {
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+      box-shadow: var(--shadow-md);
+      transition: transform .4s ease, box-shadow .4s ease;
+    }
+
+    /* =============================================
+       8. CONCLUSION
+    ============================================= */
+    #conclusion {
+      padding: 120px 32px;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 20%, rgba(82,183,136,.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 70% at 20% 80%, rgba(201,168,76,.1) 0%, transparent 60%),
+        linear-gradient(160deg, var(--forest) 0%, #0d2b1e 100%);
+      width: 100vw;
+      margin-left: calc(-50vw + 50%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #conclusion::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      border: 1px solid rgba(149,213,178,.1);
+      top: -120px; left: -80px;
+    }
+
+    .conclusion-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .conclusion-inner .section-label { color: var(--mint); }
+
+    .conclusion-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 28px;
+    }
+
+    .conclusion-title span {
+      background: linear-gradient(135deg, var(--mint), var(--gold-lt));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .conclusion-inner p {
+      color: rgba(255,255,255,.72);
+      font-size: 1.05rem;
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
+    .closing-quote {
+      margin-top: 48px;
+      padding: 32px 40px;
+      background: rgba(255,255,255,.06);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      text-align: left;
+    }
+
+    .closing-quote blockquote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: rgba(255,255,255,.9);
+      line-height: 1.6;
+    }
+
+    .closing-quote cite {
+      display: block;
+      margin-top: 12px;
+      font-size: .85rem;
+      color: var(--gold-lt);
+      font-style: normal;
+      letter-spacing: .06em;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: var(--text-dk);
+      color: rgba(255,255,255,.5);
+      text-align: center;
+      padding: 40px 32px;
+    }
+
+    footer .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--mint);
+      margin-bottom: 8px;
+    }
+
+    footer p { font-size: .88rem; }
+    footer span { color: var(--gold); font-weight: 600; }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 960px) {
+      .hero-inner          { grid-template-columns: 1fr; gap: 48px; text-align: center; }
+      .hero-intro          { margin: 20px auto 0; }
+      .hero-image-wrap     { order: -1; }
+      .hero-cta            { display: block; width: fit-content; margin: 36px auto 0; }
+      .childhood-grid      { grid-template-columns: 1fr; }
+      .people-grid         { grid-template-columns: 1fr 1fr; }
+      .hobbies-grid        { grid-template-columns: repeat(3, 1fr); }
+      .goals-grid          { grid-template-columns: 1fr 1fr; }
+      .goal-card:first-child { grid-column: span 2; }
+      .relationship-intro  { grid-template-columns: 1fr; }
+      .gallery-grid        { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      nav .nav-links       { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: rgba(27,67,50,.98); padding: 16px; gap: 4px; }
+      nav .nav-links.open  { display: flex; }
+      .nav-toggle          { display: flex; }
+      section              { padding: 72px 20px; }
+      .band                { padding-left: 20px; padding-right: 20px; }
+      .people-grid         { grid-template-columns: 1fr; }
+      .hobbies-grid        { grid-template-columns: 1fr 1fr; }
+      .goals-grid          { grid-template-columns: 1fr; }
+      .goal-card:first-child { grid-column: span 1; grid-template-columns: 1fr; }
+      .gallery-grid        { grid-template-columns: 1fr; }
+      .childhood-memories  { grid-template-columns: 1fr; }
+      .love-stats          { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">Camilo Madero</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#childhood">Childhood</a></li>
+        <li><a href="#family">Family</a></li>
+        <li><a href="#relationship">Relationship</a></li>
+        <li><a href="#school">School</a></li>
+        <li><a href="#goals">Goals</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#conclusion">About Me</a></li>
+      </ul>
+      <div class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       1. HERO
+  ============================================================ -->
+  <section id="hero" style="max-width:100vw; padding-top: 100px; padding-bottom: 80px;">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="hero-tag">✦ My Future &amp; College Life</span>
+        <h1 class="hero-title">
+          Hello, I'm<br>
+          <span>Camilo Madero</span>
+        </h1>
+        <p class="hero-subtitle">18 years old · Future Agronomist</p>
+        <p class="hero-intro">
+          A young dreamer from Mexico, finishing high school and ready to
+          step into the world of agriculture, family, love, and lifelong
+          learning. This is my story.
+        </p>
+        <a href="#childhood" class="hero-cta">Explore My Story →</a>
+      </div>
+      <div class="hero-image-wrap">
+        <div class="hero-avatar">
+          <span class="avatar-icon">🌱</span>
+          <span style="position:relative;z-index:1;font-size:.8rem;color:rgba(255,255,255,.5);">Profile Photo</span>
+          <div class="hero-badge">Class of 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2. CHILDHOOD
+  ============================================================ -->
+  <section id="childhood">
+    <span class="section-label">Chapter 01</span>
+    <h2 class="section-title">My <em>Childhood</em></h2>
+    <div class="section-divider"></div>
+
+    <div class="childhood-grid">
+      <div class="childhood-text">
+        <p>
+          I had a happy and fun childhood full of imagination and energy.
+          From a very young age I loved playing with toy cars — I spent
+          hours creating races, building tracks, and imagining grand
+          adventures on the living room floor.
+        </p>
+        <p>
+          I also loved competing with spinning tops <em>(trompos)</em>
+          with my friends, spinning them on the sidewalk and seeing whose
+          would last the longest.
+        </p>
+        <p>
+          I attended <strong>Despertar Kindergarten</strong>, where I
+          made my very first friends, learned important values, and
+          participated in activities that shaped my character.
+        </p>
+        <p>
+          Those early years were filled with family warmth, laughter,
+          and memories that still make me smile today.
+        </p>
+      </div>
+
+      <div class="childhood-memories">
+        <div class="memory-card">
+          <div class="memory-icon">🚗</div>
+          <h4>Toy Cars</h4>
+          <p>Hours of racing, imagination and adventure on the floor.</p>
+        </div>
+        <div class="memory-card">
+          <div class="memory-icon">🌀</div>
+          <h4>Spinning Tops</h4>
+          <p>Competing with friends — whose trompo would spin longest?</p>
+        </div>
+        <div class="memory-card">
+          <div class="memory-icon">🏫</div>
+          <h4>Despertar Kindergarten</h4>
+          <p>First friends, first lessons, first big achievements.</p>
+        </div>
+        <div class="memory-card">
+          <div class="memory-icon">👨‍👩‍👦</div>
+          <h4>Family Moments</h4>
+          <p>Warmth, love, and shared memories that last forever.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3. FAMILY & FRIENDS
+  ============================================================ -->
+  <div class="band">
+    <section id="family" style="max-width:1200px; margin:0 auto;">
+      <span class="section-label">Chapter 02</span>
+      <h2 class="section-title">Family &amp; <em>Friends</em></h2>
+      <div class="section-divider"></div>
+
+      <div class="people-grid">
+        <div class="person-card">
+          <div class="person-avatar">👨‍👩‍👧‍👦</div>
+          <h3>My Family</h3>
+          <p>
+            My family is made up of six wonderful people, including my
+            girlfriend. They have always believed in me, supported my
+            dreams, and motivated me to keep going even when things were
+            hard.
+          </p>
+        </div>
+        <div class="person-card">
+          <div class="person-avatar">💑</div>
+          <h3>Andrea</h3>
+          <p>
+            My girlfriend is also a key part of my family circle. She
+            supports me, motivates me, and walks alongside me as I work
+            toward all my goals.
+          </p>
+        </div>
+        <div class="person-card">
+          <div class="person-avatar">🤝</div>
+          <h3>My Friends</h3>
+          <p>
+            My friends are an essential part of my life. We share
+            experiences, help each other through challenges, and build
+            lasting memories that I will carry with me always.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       4. RELATIONSHIP
+  ============================================================ -->
+  <section id="relationship">
+    <span class="section-label">Chapter 03</span>
+    <h2 class="section-title">My <em>Relationship</em></h2>
+    <div class="section-divider"></div>
+
+    <div class="relationship-intro">
+      <div>
+        <p>
+          My girlfriend's name is <strong>Andrea</strong>. We met during
+          our second year of high school when we were both 16 years old.
+          Although we liked each other right away, it took about two years
+          before we finally became a couple — because things never seemed
+          to align at just the right moment.
+        </p>
+        <p>
+          The wait was absolutely worth it. Today I am very happy to be
+          with her. Andrea is a very special person: she supports me,
+          motivates me, and helps me grow every single day.
+        </p>
+        <p>
+          I am grateful for everything we have experienced together and
+          look forward to creating many more beautiful memories in the
+          future.
+        </p>
+      </div>
+
+      <div class="love-stats">
+        <div class="stat-box">
+          <div class="stat-num">16</div>
+          <div class="stat-label">Age when we met</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Years we've known each other</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Months as a couple</div>
+        </div>
+        <div class="stat-box" style="background: linear-gradient(135deg, var(--gold), #a07828);">
+          <div class="stat-num" style="color:#fff2b2;">♡</div>
+          <div class="stat-label">Worth every moment</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">Year 1 of High School · Age 15</div>
+        <div class="timeline-card">
+          <h4>Life Before Andrea 🌱</h4>
+          <p>Going through school life, building friendships, and starting to figure out who I am.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Year 2 of High School · Age 16</div>
+        <div class="timeline-card">
+          <h4>We Met 👀</h4>
+          <p>Andrea and I crossed paths during second year. There was chemistry from the start, but the timing wasn't quite right yet.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">The In-Between · ~2 Years</div>
+        <div class="timeline-card">
+          <h4>Almost, But Not Yet 🌀</h4>
+          <p>We liked each other, but life kept getting in the way. Two years of knowing each other, waiting for the right moment.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">4 Months Ago · Present</div>
+        <div class="timeline-card">
+          <h4>We Became a Couple 💚</h4>
+          <p>Finally, the timing aligned. Four months in and I couldn't be happier. The wait made everything even more meaningful.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5. SCHOOL & HOBBIES
+  ============================================================ -->
+  <div class="band">
+    <section id="school" style="max-width:1200px; margin:0 auto;">
+      <span class="section-label">Chapter 04</span>
+      <h2 class="section-title">School Life &amp; <em>Hobbies</em></h2>
+      <div class="section-divider"></div>
+
+      <div class="school-text">
+        <p>
+          I am currently finishing high school — a major milestone that
+          has taught me responsibility, discipline, and perseverance.
+          Throughout my school years I have developed not just academic
+          knowledge but also valuable life skills.
+        </p>
+        <p>
+          Outside of school, I enjoy many activities that keep me
+          balanced, happy, and connected to the people I love.
+        </p>
+      </div>
+
+      <div class="hobbies-grid" style="margin-top: 40px;">
+        <div class="hobby-card">
+          <span class="hobby-icon">🎵</span>
+          <h4>Listening to Music</h4>
+        </div>
+        <div class="hobby-card">
+          <span class="hobby-icon">📱</span>
+          <h4>Social Media</h4>
+        </div>
+        <div class="hobby-card">
+          <span class="hobby-icon">📺</span>
+          <h4>Watching Videos</h4>
+        </div>
+        <div class="hobby-card">
+          <span class="hobby-icon">🤙</span>
+          <h4>Time with Friends</h4>
+        </div>
+        <div class="hobby-card">
+          <span class="hobby-icon">🏠</span>
+          <h4>Time with Family</h4>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       6. FUTURE GOALS
+  ============================================================ -->
+  <section id="goals">
+    <span class="section-label">Chapter 05</span>
+    <h2 class="section-title">My Future <em>Goals</em></h2>
+    <div class="section-divider"></div>
+
+    <div class="goals-grid">
+      <!-- Big featured goal -->
+      <div class="goal-card">
+        <div class="goal-icon" style="width:80px;height:80px;font-size:2.6rem;border-radius:24px;">🌾</div>
+        <div>
+          <h3>Study Agronomy at University</h3>
+          <p>
+            My biggest dream is to attend university and earn a degree in
+            Agronomy. I am passionate about agriculture, crop production,
+            and the science of feeding the world sustainably. This is the
+            path I have chosen and I am fully committed to it.
+          </p>
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <div class="goal-icon">🎓</div>
+        <h3>Graduate &amp; Build a Career</h3>
+        <p>
+          I plan to complete my university studies and turn my degree into
+          a meaningful, successful career in the agricultural sector.
+        </p>
+      </div>
+
+      <div class="goal-card">
+        <div class="goal-icon">👨‍👩‍👧‍👦</div>
+        <h3>Support My Family</h3>
+        <p>
+          One of my deepest motivations is to give back to the family that
+          has supported me — and to provide a better future for them.
+        </p>
+      </div>
+
+      <div class="goal-card">
+        <div class="goal-icon">💰</div>
+        <h3>Financial Stability</h3>
+        <p>
+          I want to achieve financial independence and security so I can
+          live with dignity and care for the people I love.
+        </p>
+      </div>
+    </div>
+
+    <p style="margin-top:40px; font-size:1rem; color:var(--text-lt); font-style:italic; max-width:600px;">
+      "I know these goals will require dedication, hard work, and
+      perseverance — and I am ready for every step of the journey."
+    </p>
+  </section>
+
+  <!-- ============================================================
+       7. GALLERY
+  ============================================================ -->
+  <div class="band">
+    <section id="gallery" style="max-width:1200px; margin:0 auto; padding: 100px 32px;">
+      <span class="section-label">Chapter 06</span>
+      <h2 class="section-title">Photo <em>Gallery</em></h2>
+      <div class="section-divider"></div>
+
+      <div class="gallery-grid">
+
+        <!-- 1 -->
+        <div class="gallery-item">
+          <img src="infancia.1.jpeg" alt="infancia">
+            <span class="ph-icon">👶</span>
+            <span>Childhood</span>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">My Childhood Days</span>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="gallery-item">
+         <img src="infancia.2.jpeg" alt="infancia">
+            <span class="ph-icon">🚗</span>
+            <span>Toy Cars</span>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">My Beloved Toy Cars</span>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="gallery-item">
+         <img src="andy.1.jpeg" alt="novia">
+            <span class="ph-icon">🌀</span>
+            <span>Spinning Tops</span>
+          </div>
+          <img src="amigos.1.jpeg" alt="mejor amigo">
+            <span class="gallery-caption">Trompos with Friends</span>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="gallery-item">
+          <img src="infancia.3.jpeg" alt="mi infancia">
+            <span class="ph-icon">🏫</span>
+            <span>Kindergarten</span>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Despertar Kindergarten</span>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="gallery-item">
+          <img src="infancia.4.jpeg" alt="mami">
+            <span class="ph-icon">👨‍👩‍👧‍👦</span>
+            <span>Family</span>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">My Beautiful Family</span>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="gallery-item">
+          <img src="amigos.2.jpeg" alt="amigos">
+            <span class="ph-icon">🤝</span>
+            <span>Friends</span>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Great Friends, Great Memories</span>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="gallery-item">
+          <img src="andy.2.jpeg" alt="novia">
+            <span class="ph-icon">💑</span>
+            <span>Andrea</span>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Andrea — My Partner</span>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="gallery-item">
+          <img src="amigos.3.jpeg" alt="amigos">
+            <span class="ph-icon">📚</span>
+            <span>School Life</span>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">High School Journey</span>
+          </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="gallery-item">
+          <img src="amigos.4.jpeg" alt="amigos">
+            <span class="ph-icon">🌾</span>
+            <span>Agronomy</span>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">My Future in Agriculture</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       8. CONCLUSION
+  ============================================================ -->
+  <section id="conclusion" style="max-width:100vw; padding: 120px 32px;">
+    <div class="conclusion-inner">
+      <span class="section-label">Chapter 07</span>
+      <h2 class="conclusion-title">
+        Ready for What<br>
+        <span>Comes Next</span>
+      </h2>
+
+      <p>
+        My life has been filled with valuable experiences, wonderful
+        memories, and important lessons. My childhood shaped my curiosity.
+        My family gave me roots. My friends gave me laughter. Andrea gives
+        me love and motivation.
+      </p>
+      <p>
+        My education has shown me who I can become, and my dream of
+        studying Agronomy gives me a clear direction to walk toward every
+        single day.
+      </p>
+      <p>
+        I am 18 years old, full of energy, and determined to turn every
+        one of my dreams into reality. The best chapters of my story are
+        still ahead — and I am excited to write them.
+      </p>
+
+      <div class="closing-quote">
+        <blockquote>
+          "The seed doesn't know what it will become — but it grows anyway,
+          reaching toward the light with everything it has."
+        </blockquote>
+        <cite>— A reminder to myself, every morning</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <p class="footer-name">Camilo Madero</p>
+    <p>My Future &amp; College Life &nbsp;·&nbsp; <span>2026</span></p>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT: Nav toggle + active link highlighting
+  ============================================================ -->
+  <script>
+    /* Mobile nav toggle */
+    const toggle = document.getElementById('navToggle');
+    const links  = document.getElementById('navLinks');
+
+    toggle.addEventListener('click', () => {
+      links.classList.toggle('open');
+    });
+
+    /* Close nav when a link is clicked */
+    links.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => links.classList.remove('open'));
+    });
+
+    /* Highlight active nav link on scroll */
+    const sections = document.querySelectorAll('section[id], div.band section[id]');
+    const navAs    = document.querySelectorAll('.nav-links a');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navAs.forEach(a => a.style.color = '');
+          const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+          if (active) active.style.color = 'var(--mint)';
+        }
+      });
+    }, { threshold: 0.4 });
+
+    document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
+  </script>
+
+</body>
+</html>
